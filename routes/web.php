@@ -1,7 +1,12 @@
 <?php
 
+use App\Http\Controllers\BannerController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,23 +21,25 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('index');
+    return redirect('auth');
 });
 
 Route::get('/dashboard', function () {
     return view('pages.dashboard');
 });
 
-
-Route::controller(ProductController::class)->group(function () {
-    Route::get('/products', 'index')->name('products.index');
-    Route::get('/products/create', 'create')->name('products.create');
-    Route::get('/products/{id}', 'show')->name('products.show');
-    Route::post('/products', 'store')->name('products.store');
-    Route::post('/products/{id}', 'update')->name('products.update');
-    Route::post('/products/{id}', 'destroy')->name('products.destroy');
+Route::controller(LoginController::class)->group(function () {
+    Route::get('auth', 'index')->name('auth.index');
+    Route::post('auth.login', 'login')->name('auth.login');
+    Route::post('auth.logout', 'logout')->name('auth.logout')->middleware('auth');
 });
 
-Route::controller(CategoryController::class)->group(function () {
-    Route::get('/categories', action: 'index')->name('categories.index');
-});
+Route::resource('products', ProductController::class)->middleware('auth');
+Route::resource('categories', CategoryController::class)->middleware('auth');
+Route::resource('users', UserController::class)->middleware('auth');
+Route::resource('dashboard', DashboardController::class)->middleware('auth');
+Route::resource('orders', OrderController::class)->middleware('auth');
+Route::resource('banners', BannerController::class)->middleware('auth');
+
+
+Route::get('orders.invoice', [OrderController::class, 'exportPDF'])->name('orders.invoice');

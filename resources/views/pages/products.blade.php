@@ -10,21 +10,23 @@
 
     <!-- DataTables Example -->
     <div class="card shadow mb-4">
-        <div class="card-header py-3 d-flex align-items-center  justify-content-between">
+        <div class="card-header py-3 d-flex align-items-center justify-content-between">
             <h6 class="m-0 font-weight-bold text-primary">DataTables Of Products</h6>
-            <a class="btn btn-sm btn-primary">Add Product</a>
+            <a class="btn btn-sm btn-primary" href="{{ route('products.create')}}">Add Product</a>
         </div>
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table" id="dataTable" width="100%" cellspacing="0">
+                <table class="table table-sm" id="dataTable" width="100%" cellspacing="0">
                     <thead>
                         <tr>
                             <th>No</th>
                             <th>Sku</th>
+                            <th>Photo</th>
                             <th>Name</th>
                             <th>Description</th>
                             <th>Stock</th>
                             <th>Price</th>
+                            <th>Category</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -32,19 +34,28 @@
                         @if ($products)
                         @foreach ($products as $index => $product)
                         <tr>
-                            <td>{{$index+=1}}</td>
+                            <td>{{$loop->iteration}}</td>
                             <td>{{$product->code}}</td>
+                            <td> <img src="{{ asset('storage/' . $product->image->first()->path) }}"
+                                    alt="{{ $product->name }}"
+                                    width="130"
+                                    height="130"
+                                    class="img-thumbnail"
+                                    style="height: 100px; object-fit: cover;"></td>
                             <td>{{$product->name}}</td>
-                            <td>{{$product->description}}</td>
+                            <td>
+                                {{ Str::limit($product->description, 50) }}
+                            </td>
                             <td>{{$product->stock}}</td>
                             <td>{{'Rp ' . number_format($product->price , 0, ',', '.') }}</td>
+                            <td>{{$product->category->name}}</td>
                             <td>
-                                <button type="button" id="button" class="btn" data-toggle="modal" data-target="#modal-default{{ $product->id }}">
+                                <a class="btn" href="{{ route('products.edit',$product->id ) }}">
                                     <i class="fas fa-edit"></i>
-                                </button>
-                                <button type="button" id="button" class="btn" data-toggle="modal" data-target="#modal-delete{{ $product->id }}">
+                                </a>
+                                <a class="btn" data-toggle="modal" data-target="#modal-delete-{{ $product->id }}">
                                     <i class="fas fa-trash"></i>
-                                </button>
+                                </a>
                             </td>
                         </tr>
                         @endforeach
@@ -57,7 +68,9 @@
 
     @foreach ($products as $index => $product)
     <!-- Modals -->
-    <x-modals.delete id="{{ $product->id }}">Are u sure want to delete " {{ $product->name }} " ?</x-modals.delete>
+    <x-elements.modal id="modal-delete-{{ $product->id }}" method="DELETE" action="{{ route('products.destroy', $product->id) }}" title="Confirm Delete" textButton="Delete">
+        <p>Are u sure want to delete <strong>{{ $product->name }}</strong> ?</p>
+    </x-elements.modal>
     @endforeach
 
 </div>
