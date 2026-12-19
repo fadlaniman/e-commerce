@@ -15,7 +15,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $categories = Category::all();
+        $categories = Category::with('products.image')->orderByDesc('created_at')->get();
         return response()->json([
             'status' => true,
             'message' => 'success',
@@ -28,7 +28,7 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        //  
     }
 
     /**
@@ -36,7 +36,12 @@ class CategoryController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $categories = Category::with('products.image')->where('id', $id)->get();
+        return response()->json([
+            'status' => true,
+            'message' => 'success',
+            'data' => $categories,
+        ], 200);
     }
 
     /**

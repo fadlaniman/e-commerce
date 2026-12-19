@@ -12,7 +12,7 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::all();
+        $products = Product::with('image')->orderByDesc('created_at')->get();
         return response()->json([
             'status' => true,
             'message' => 'success',
@@ -23,7 +23,7 @@ class ProductController extends Controller
 
     public function show(string $id)
     {
-        $products = Product::findOrFail($id);
+        $products = Product::with('image')->findOrFail($id);
         return response()->json([
             'status' => true,
             'message' => 'success',
