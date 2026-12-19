@@ -13,12 +13,13 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('category_id');
             $table->string('code', 20);
             $table->string('name', 50);
             $table->string('description', 255);
             $table->unsignedInteger('stock');
             $table->unsignedDouble('price');
-            $table->unsignedBigInteger('category_id');
+            $table->unsignedIntclseger('weight');
             $table->foreign('category_id')->references('id')->on('categories');
             $table->timestamps();
         });
