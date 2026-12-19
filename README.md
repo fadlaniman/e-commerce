@@ -11,3 +11,20 @@
 <a href="https://laragon.org"><img src="https://img.shields.io/badge/Laragon-0E83CD?style=for-the-badge&logo=laragon&logoColor=white" alt="Laragon"></a>
 </p>
 
+## Installation
+#### 1. Clone Repository
+```bash
+git clone https://github.com/fadlaniman/e-commerce.git
+```
+#### 2. Install Composer
+```bash
+composer install
+```
+#### 3. Running Application
+```bash
+php artisan serve
+```
+#### 4. Access the Application
+```bash
+Open your browser and go to `http://127.0.0.1:8000`.
+```
